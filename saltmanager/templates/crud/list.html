@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load crud %}
+{% block title %}{{ verbose_name_plural|capfirst }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+  <h1 class="h4 me-auto">{{ verbose_name_plural|capfirst }}</h1>
+  {% if searchable %}
+  <form class="d-flex me-2" method="get">
+    <input class="form-control form-control-sm" type="search" name="q" value="{{ q }}" placeholder="Search">
+  </form>
+  {% endif %}
+  {% if editable and can.add %}<a class="btn btn-primary btn-sm" href="{% url url_prefix|add:'_add' %}">Add {{ verbose_name }}</a>{% endif %}
+</div>
+<table class="table table-sm table-hover">
+  <thead><tr>{% for label, name in columns %}<th>{{ label|capfirst }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for obj in object_list %}
+  <tr>
+    {% for label, name in columns %}
+    <td>{% if forloop.first %}<a href="{% url url_prefix|add:'_detail' obj.pk %}">{{ obj|field_value:name }}</a>{% else %}{{ obj|field_value:name }}{% endif %}</td>
+    {% endfor %}
+  </tr>
+  {% empty %}
+  <tr><td colspan="{{ columns|length }}" class="text-muted">None yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if is_paginated %}
+<nav>
+  {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;q={{ q|urlencode }}">Previous</a>{% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;q={{ q|urlencode }}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
