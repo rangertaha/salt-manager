@@ -1,11 +1,18 @@
+__pycache__/
 *.py[co]
-~$
-.swp$
-.db$
-/env
+*.swp
+.venv/
+db.sqlite3
+media/
+staticfiles/
+.coverage
 
-# setuptools stuff
-*.egg-info
+# local editor config
+.idea/
 
-# IDE files
-/.idea
+# plans and local notes
+plans/
+.claude/plans/
+PLAN.md
+*.plan.md
+docs/superpowers/

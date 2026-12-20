@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3 mb-4">
+  {% for label, count, url in counts %}
+  <div class="col-md-2">
+    <a class="card text-decoration-none" href="{% url url %}">
+      <div class="card-body"><div class="fs-3">{{ count }}</div><div class="text-muted">{{ label }}</div></div>
+    </a>
+  </div>
+  {% empty %}
+  <p class="text-muted">You don't have access to any pages yet. Ask an admin to give you permissions.</p>
+  {% endfor %}
+</div>
+{% if show_recent %}
+<h2 class="h5">Recent history</h2>
+<table class="table table-sm">
+  <thead><tr><th>Started</th><th>Command</th><th>Host</th><th>User</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for run in recent %}
+  <tr>
+    <td><a href="{% url 'execution_detail' run.pk %}">{{ run.started|date:"Y-m-d H:i" }}</a></td>
+    <td>{{ run.command|default:"-" }}</td><td>{{ run.host|default:"-" }}</td>
+    <td>{{ run.user|default:"-" }}</td><td>{{ run.status }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5" class="text-muted">Nothing yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

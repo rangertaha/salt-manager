@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load crud %}
+{% block title %}{{ object }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+  <h1 class="h4 me-auto">{{ object }}</h1>
+  {% if url_prefix == "package" %}<a class="btn btn-outline-secondary btn-sm me-2" href="{% url 'package_download' object.pk %}">Download</a>{% endif %}
+  {% if editable and can.change %}<a class="btn btn-outline-primary btn-sm me-2" href="{% url url_prefix|add:'_edit' object.pk %}">Edit</a>{% endif %}
+  {% if editable and can.delete %}<a class="btn btn-outline-danger btn-sm" href="{% url url_prefix|add:'_delete' object.pk %}">Delete</a>{% endif %}
+</div>
+<dl class="row">
+  {% for label, name in detail_fields %}
+  <dt class="col-sm-3">{{ label|capfirst }}</dt>
+  <dd class="col-sm-9"><pre class="mb-0" style="white-space: pre-wrap;">{{ object|field_value:name }}</pre></dd>
+  {% endfor %}
+</dl>
+<a href="{% url url_prefix|add:'_list' %}">Back to {{ verbose_name_plural }}</a>
+{% endblock %}
